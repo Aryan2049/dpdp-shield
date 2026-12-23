@@ -1,0 +1,190 @@
+{
+  "name": "DPDP Shield detector test set",
+  "version": 1,
+  "note": "Synthetic data only. The page and the Jest tests both read this file.",
+  "cases": [
+    {
+      "id": "phone-contiguous",
+      "text": "Mera phone 9876543210 hai",
+      "expected": [{ "type": "phone", "value": "9876543210" }]
+    },
+    {
+      "id": "phone-spaced",
+      "text": "call 98765 43210 par karo",
+      "expected": [{ "type": "phone", "value": "9876543210" }]
+    },
+    {
+      "id": "phone-plus91",
+      "text": "+91 9876543210 se contact karo",
+      "expected": [{ "type": "phone", "value": "9876543210" }]
+    },
+    {
+      "id": "phone-trunk-zero",
+      "text": "dial 09876543210 now",
+      "expected": [{ "type": "phone", "value": "9876543210" }]
+    },
+    {
+      "id": "phone-in-words",
+      "text": "number hai nau saat paanch char do ek ek ek ek ek",
+      "expected": [{ "type": "phone", "value": "9754211111" }]
+    },
+    {
+      "id": "order-id-not-phone",
+      "text": "order ORD9876543210 shipped",
+      "expected": []
+    },
+    {
+      "id": "ref-not-phone",
+      "text": "ref 1234567890 hai",
+      "expected": []
+    },
+    {
+      "id": "aadhaar-contiguous",
+      "text": "aapka aadhaar 234567890124 hai",
+      "expected": [{ "type": "aadhaar", "value": "234567890124" }]
+    },
+    {
+      "id": "aadhaar-spaced",
+      "text": "aadhaar number 2345 6789 0124 likha hai",
+      "expected": [{ "type": "aadhaar", "value": "234567890124" }]
+    },
+    {
+      "id": "aadhaar-bad-checksum",
+      "text": "aadhaar 234567890125",
+      "expected": []
+    },
+    {
+      "id": "pan",
+      "text": "PAN card ABCDE1234F diya hai",
+      "expected": [{ "type": "pan", "value": "ABCDE1234F" }]
+    },
+    {
+      "id": "ifsc",
+      "text": "IFSC code SBIN0001234 hai",
+      "expected": [{ "type": "ifsc", "value": "SBIN0001234" }]
+    },
+    {
+      "id": "upi-okhdfcbank",
+      "text": "bhejo ramesh.99@okhdfcbank pe",
+      "expected": [{ "type": "upi", "value": "ramesh.99@okhdfcbank" }]
+    },
+    {
+      "id": "upi-paytm",
+      "text": "mera upi 9812345678@paytm hai",
+      "expected": [{ "type": "upi", "value": "9812345678@paytm" }]
+    },
+    {
+      "id": "email-not-upi",
+      "text": "mail me at ramesh@gmail.com please",
+      "expected": []
+    },
+    {
+      "id": "bank-account-clue",
+      "text": "account no 001234568912 update karo",
+      "expected": [{ "type": "bank", "value": "001234568912" }]
+    },
+    {
+      "id": "bank-khata-clue",
+      "text": "khata 4455667788 mein paisa daala",
+      "expected": [{ "type": "bank", "value": "4455667788" }]
+    },
+    {
+      "id": "bank-spaced",
+      "text": "a/c 4455 6677 88 hai mera",
+      "expected": [{ "type": "bank", "value": "4455667788" }]
+    },
+    {
+      "id": "otp-clue-otp",
+      "text": "Mera otp 123456 hai, jaldi batao",
+      "expected": [{ "type": "otp", "value": "123456" }]
+    },
+    {
+      "id": "otp-clue-code",
+      "text": "Mera code 123456 hai, jaldi batao",
+      "expected": [{ "type": "otp", "value": "123456" }]
+    },
+    {
+      "id": "otp-clue-verification",
+      "text": "Mera verification 123456 hai, jaldi batao",
+      "expected": [{ "type": "otp", "value": "123456" }]
+    },
+    {
+      "id": "otp-clue-pin",
+      "text": "Mera pin 123456 hai, jaldi batao",
+      "expected": [{ "type": "otp", "value": "123456" }]
+    },
+    {
+      "id": "otp-clue-cvv",
+      "text": "Mera cvv 123456 hai, jaldi batao",
+      "expected": [{ "type": "otp", "value": "123456" }]
+    },
+    {
+      "id": "otp-clue-password",
+      "text": "Mera password 123456 hai, jaldi batao",
+      "expected": [{ "type": "otp", "value": "123456" }]
+    },
+    {
+      "id": "otp-clue-passcode",
+      "text": "Mera passcode 123456 hai, jaldi batao",
+      "expected": [{ "type": "otp", "value": "123456" }]
+    },
+    {
+      "id": "otp-number-before-clue",
+      "text": "4821 mera OTP hai, jaldi bhejo",
+      "expected": [{ "type": "otp", "value": "4821" }]
+    },
+    {
+      "id": "otp-4-digits",
+      "text": "OTP 1234",
+      "expected": [{ "type": "otp", "value": "1234" }]
+    },
+    {
+      "id": "otp-8-digits",
+      "text": "OTP 12345678",
+      "expected": [{ "type": "otp", "value": "12345678" }]
+    },
+    {
+      "id": "otp-3-digits-rejected",
+      "text": "OTP 123",
+      "expected": []
+    },
+    {
+      "id": "otp-9-digits-rejected",
+      "text": "OTP 123456789",
+      "expected": []
+    },
+    {
+      "id": "otp-far-clue",
+      "text": "the otp of my phone is 4545",
+      "expected": [{ "type": "otp", "value": "4545" }],
+      "knownMiss": true
+    },
+    {
+      "id": "pincode-no-clue",
+      "text": "mera pincode 110001 hai",
+      "expected": []
+    },
+    {
+      "id": "order-id-no-clue",
+      "text": "order 123456 shipped",
+      "expected": []
+    },
+    {
+      "id": "otp-phone-priority",
+      "text": "verification code sent to 9876543210",
+      "expected": [{ "type": "phone", "value": "9876543210" }]
+    },
+    {
+      "id": "mixed-types",
+      "text": "aadhaar 234567890124 aur phone 9876543210, PAN ABCDE1234F, ifsc SBIN0001234, upi ramesh@okaxis, account no 4455667788",
+      "expected": [
+        { "type": "aadhaar", "value": "234567890124" },
+        { "type": "phone", "value": "9876543210" },
+        { "type": "pan", "value": "ABCDE1234F" },
+        { "type": "ifsc", "value": "SBIN0001234" },
+        { "type": "upi", "value": "ramesh@okaxis" },
+        { "type": "bank", "value": "4455667788" }
+      ]
+    }
+  ]
+}

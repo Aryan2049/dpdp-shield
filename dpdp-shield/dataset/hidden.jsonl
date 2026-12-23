@@ -1,0 +1,100 @@
+{"id":"msg_018","text":"sab thik hai, phone number / mobile ye hai: +91 9478786569 ref number 5211843467 for tracking","labels":[{"type":"phone","value":"9478786569"}]}
+{"id":"msg_300","text":"aadhaar-like 248629457197 (fake test number) hello rohan, mera phone number / mobile ye hai: 714 254 3410","labels":[{"type":"phone","value":"7142543410"}]}
+{"id":"msg_030","text":"ref number 3236915256 for tracking my upi id is komal@okicici, pls proceed further hello arjun, mera ifsc code ye hai: AXIS0055184","labels":[{"type":"ifsc","value":"AXIS0055184"},{"type":"upi","value":"komal@okicici"}]}
+{"id":"msg_025","text":"sab thik hai, phone number / mobile ye hai: 7799-942865","labels":[{"type":"phone","value":"7799942865"}]}
+{"id":"msg_182","text":"sab thik hai, phone number / mobile ye hai: 756 689 1484","labels":[{"type":"phone","value":"7566891484"}]}
+{"id":"msg_020","text":"my pan card number is FQMAD4753Z, pls proceed further mere phone number / mobile ki detail: 9073-798790, dhyan se rakhna","labels":[{"type":"pan","value":"FQMAD4753Z"},{"type":"phone","value":"9073798790"}]}
+{"id":"msg_224","text":"hello arjun, kuch kaam nahi hai aaj","labels":[]}
+{"id":"msg_245","text":"amount ₹43140 transferred on 4-07-2024 sab thik hai, aadhaar number ye hai: 353203243195 my phone number / mobile is 61697 73795, pls proceed further","labels":[{"type":"phone","value":"6169773795"},{"type":"aadhaar","value":"353203243195"}]}
+{"id":"msg_057","text":"amit ka ifsc code hai SBIX0121415 amount ₹4272 transferred on 18-07-2024","labels":[{"type":"ifsc","value":"SBIX0121415"}]}
+{"id":"msg_107","text":"mere paas pan card number nahi tha, ab mil gaya: VXLED4135M amount ₹13517 transferred on 14-05-2024","labels":[{"type":"pan","value":"VXLED4135M"}]}
+{"id":"msg_052","text":"my aadhaar number is 2777 8822 0058, pls proceed further please process with pan card number = XRHPZ0464D","labels":[{"type":"pan","value":"XRHPZ0464D"},{"type":"aadhaar","value":"277788220058"}]}
+{"id":"msg_156","text":"order ORD1570319498 and phone 4366427402 but that is an order id","labels":[]}
+{"id":"msg_294","text":"ritika ka pan card number hai xxhig2340w namaste, please save this: 0999 5741 0762 (aadhaar number)","labels":[{"type":"pan","value":"XXHIG2340W"},{"type":"aadhaar","value":"099957410762"}]}
+{"id":"msg_263","text":"mere pan card number ki detail: XRDKU4768V, dhyan se rakhna amount ₹43978 transferred on 27-01-2024","labels":[{"type":"pan","value":"XRDKU4768V"}]}
+{"id":"msg_214","text":"ye message chhod dijiye, koi detail nahi hai yahan","labels":[]}
+{"id":"msg_098","text":"hello arjun, mera phone number / mobile ye hai: +91 9644182786 order id ORD9261349407 booked","labels":[{"type":"phone","value":"9644182786"}]}
+{"id":"msg_113","text":"mere upi id ki detail: neha@paytm, dhyan se rakhna","labels":[{"type":"upi","value":"neha@paytm"}]}
+{"id":"msg_287","text":"neha ka ifsc code hai KOTA0275887","labels":[{"type":"ifsc","value":"KOTA0275887"}]}
+{"id":"msg_167","text":"order ORD5895242466 and phone 3716218809 but that is an order id","labels":[]}
+{"id":"msg_184","text":"please process with phone number / mobile = 874 358 2461 rajesh ka bank account number hai 175175547861","labels":[{"type":"phone","value":"8743582461"},{"type":"bank","value":"175175547861"}]}
+{"id":"msg_140","text":"mere phone number / mobile ki detail: 09321369464, dhyan se rakhna ref number 4686368402 for tracking","labels":[{"type":"phone","value":"9321369464"}]}
+{"id":"msg_259","text":"amount ₹88642 transferred on 25-05-2024 namaste, please save this: 95031622865709 (bank account number) namaste, please save this: HDFC0738391 (ifsc code)","labels":[{"type":"ifsc","value":"HDFC0738391"},{"type":"bank","value":"95031622865709"}]}
+{"id":"msg_253","text":"aadhaar-like 330105395006 (fake test number) mere paas phone number / mobile nahi tha, ab mil gaya: 7210-368213","labels":[{"type":"phone","value":"7210368213"}]}
+{"id":"msg_236","text":"hello arjun, mera pan card number ye hai: UIGBY2742I","labels":[{"type":"pan","value":"UIGBY2742I"}]}
+{"id":"msg_144","text":"my aadhaar number is 577561974767, pls proceed further order id ORD2141859278 booked","labels":[{"type":"aadhaar","value":"577561974767"}]}
+{"id":"msg_117","text":"mere paas bank account number nahi tha, ab mil gaya: 1208 3877 53005777 my upi id is vivek@okaxis, pls proceed further order id ORD0953101859 booked","labels":[{"type":"bank","value":"1208387753005777"},{"type":"upi","value":"vivek@okaxis"}]}
+{"id":"msg_169","text":"my ifsc code is ICIC0501932, pls proceed further sab thik hai, pan card number ye hai: GROFL3770N","labels":[{"type":"ifsc","value":"ICIC0501932"},{"type":"pan","value":"GROFL3770N"}]}
+{"id":"msg_091","text":"hello neha, kuch kaam nahi hai aaj","labels":[]}
+{"id":"msg_299","text":"aadhaar-like 417084998645 (fake test number)","labels":[]}
+{"id":"msg_082","text":"suresh ka upi id hai vivek@ybl hello suresh, mera ifsc code ye hai: ICIC0689196","labels":[{"type":"ifsc","value":"ICIC0689196"},{"type":"upi","value":"vivek@ybl"}]}
+{"id":"msg_126","text":"hi, ye lo mera upi id: suresh@ybl","labels":[{"type":"upi","value":"suresh@ybl"}]}
+{"id":"msg_055","text":"neha ka bank account number hai 1899 7815 99089123 amount ₹67165 transferred on 17-01-2024","labels":[{"type":"bank","value":"1899781599089123"}]}
+{"id":"msg_086","text":"please process with bank account number = 208181453922 hi, ye lo mera phone number / mobile: +91 8517910252","labels":[{"type":"phone","value":"8517910252"},{"type":"bank","value":"208181453922"}]}
+{"id":"msg_073","text":"hello vikram, mera upi id ye hai: rajesh@paytm vikram ka bank account number hai 8044631112749140","labels":[{"type":"upi","value":"rajesh@paytm"},{"type":"bank","value":"8044631112749140"}]}
+{"id":"msg_246","text":"namaste, please save this: komal@apl (upi id) mere paas phone number / mobile nahi tha, ab mil gaya: 93707 08770","labels":[{"type":"phone","value":"9370708770"},{"type":"upi","value":"komal@apl"}]}
+{"id":"msg_011","text":"sab thik hai, ifsc code ye hai: SBIX0517906 ref number 5845226786 for tracking","labels":[{"type":"ifsc","value":"SBIX0517906"}]}
+{"id":"msg_019","text":"order id ORD4046118612 booked","labels":[]}
+{"id":"msg_219","text":"hi, ye lo mera pan card number: EELCL6302X","labels":[{"type":"pan","value":"EELCL6302X"}]}
+{"id":"msg_275","text":"hello divya, mera upi id ye hai: kavya.4@paytm sab thik hai, aadhaar number ye hai: 028210767127 ref number 1360480864 for tracking","labels":[{"type":"upi","value":"kavya.4@paytm"},{"type":"aadhaar","value":"028210767127"}]}
+{"id":"msg_116","text":"mere paas pan card number nahi tha, ab mil gaya: LCYIJ5815D","labels":[{"type":"pan","value":"LCYIJ5815D"}]}
+{"id":"msg_234","text":"bas aise hi message kar raha tha, kavya","labels":[]}
+{"id":"msg_181","text":"mail me at pooja@gmail.com sab thik hai, phone number / mobile ye hai: 779 063 0543","labels":[{"type":"phone","value":"7790630543"}]}
+{"id":"msg_021","text":"amount ₹57896 transferred on 28-05-2024","labels":[]}
+{"id":"msg_094","text":"sab thik hai, bank account number ye hai: 29463760463358 my phone number / mobile is 06889374397, pls proceed further order ORD2781811097 and phone 2052141484 but that is an order id","labels":[{"type":"bank","value":"29463760463358"},{"type":"phone","value":"6889374397"}]}
+{"id":"msg_258","text":"hello dev, mera bank account number ye hai: 7135 8205 3676957646 sab thik hai, aadhaar number ye hai: 447829618279","labels":[{"type":"aadhaar","value":"447829618279"},{"type":"bank","value":"713582053676957646"}]}
+{"id":"msg_216","text":"please process with phone number / mobile = 649 454 5113 alok ka aadhaar number hai 4766 1356 1567","labels":[{"type":"phone","value":"6494545113"},{"type":"aadhaar","value":"476613561567"}]}
+{"id":"msg_295","text":"hello sunita, mera ifsc code ye hai: BOBX0595592 hi, ye lo mera upi id: divya@okaxis","labels":[{"type":"upi","value":"divya@okaxis"},{"type":"ifsc","value":"BOBX0595592"}]}
+{"id":"msg_001","text":"suresh ka ifsc code hai KOTA0991017 please process with aadhaar number = 2614 5578 2373","labels":[{"type":"aadhaar","value":"261455782373"},{"type":"ifsc","value":"KOTA0991017"}]}
+{"id":"msg_297","text":"bas aise hi message kar raha tha, meera","labels":[]}
+{"id":"msg_037","text":"order id ORD2655880671 booked hi, ye lo mera aadhaar number: 9419 5073 4043 neha ka pan card number hai OMZRL0682B","labels":[{"type":"aadhaar","value":"941950734043"},{"type":"pan","value":"OMZRL0682B"}]}
+{"id":"msg_005","text":"mere upi id ki detail: arjun@ybl, dhyan se rakhna please process with ifsc code = BOBX0550383","labels":[{"type":"upi","value":"arjun@ybl"},{"type":"ifsc","value":"BOBX0550383"}]}
+{"id":"msg_050","text":"mere paas ifsc code nahi tha, ab mil gaya: HDFC0292776","labels":[{"type":"ifsc","value":"HDFC0292776"}]}
+{"id":"msg_298","text":"please process with aadhaar number = 398811190461 aadhaar-like 105344136577 (fake test number)","labels":[{"type":"aadhaar","value":"398811190461"}]}
+{"id":"msg_247","text":"hello pooja, kuch kaam nahi hai aaj","labels":[]}
+{"id":"msg_015","text":"namaste, please save this: swfst4485m (pan card number)","labels":[{"type":"pan","value":"SWFST4485M"}]}
+{"id":"msg_284","text":"bas aise hi message kar raha tha, meera","labels":[]}
+{"id":"msg_056","text":"mere ifsc code ki detail: KOTA0646406, dhyan se rakhna rohan ka bank account number hai 82184645802223","labels":[{"type":"ifsc","value":"KOTA0646406"},{"type":"bank","value":"82184645802223"}]}
+{"id":"msg_238","text":"sab thik hai, pan card number ye hai: OXWJB9417N dev ka bank account number hai 7627 5996 8691","labels":[{"type":"bank","value":"762759968691"},{"type":"pan","value":"OXWJB9417N"}]}
+{"id":"msg_002","text":"mail me at sneha@gmail.com","labels":[]}
+{"id":"msg_103","text":"sab thik hai, upi id ye hai: vivek@ybl please process with pan card number = MPMLV6139I","labels":[{"type":"pan","value":"MPMLV6139I"},{"type":"upi","value":"vivek@ybl"}]}
+{"id":"msg_066","text":"namaste, please save this: sneha@apl (upi id) aadhaar-like 184378059644 (fake test number)","labels":[{"type":"upi","value":"sneha@apl"}]}
+{"id":"msg_155","text":"please process with phone number / mobile = 69281 05041","labels":[{"type":"phone","value":"6928105041"}]}
+{"id":"msg_090","text":"mere paas bank account number nahi tha, ab mil gaya: 8274 9260 6416 amount ₹78933 transferred on 27-03-2024","labels":[{"type":"bank","value":"827492606416"}]}
+{"id":"msg_114","text":"amount ₹7133 transferred on 28-03-2024","labels":[]}
+{"id":"msg_044","text":"neha ka ifsc code hai SBIX0521451 namaste, please save this: 4787 6029 4769034646 (bank account number) order ORD6110855347 and phone 5342649880 but that is an order id","labels":[{"type":"ifsc","value":"SBIX0521451"},{"type":"bank","value":"478760294769034646"}]}
+{"id":"msg_124","text":"hi, ye lo mera phone number / mobile: 7841-704285 aadhaar-like 765301597935 (fake test number)","labels":[{"type":"phone","value":"7841704285"}]}
+{"id":"msg_061","text":"my ifsc code is SBIX0312238, pls proceed further","labels":[{"type":"ifsc","value":"SBIX0312238"}]}
+{"id":"msg_101","text":"order ORD0501815411 and phone 1662100915 but that is an order id mere paas aadhaar number nahi tha, ab mil gaya: 6795 7082 7367 ramesh ka phone number / mobile hai 756 511 8224","labels":[{"type":"phone","value":"7565118224"},{"type":"aadhaar","value":"679570827367"}]}
+{"id":"msg_013","text":"hello rajesh, kuch kaam nahi hai aaj","labels":[]}
+{"id":"msg_152","text":"amount ₹64748 transferred on 7-05-2024","labels":[]}
+{"id":"msg_008","text":"hi, ye lo mera aadhaar number: 5448 8977 9473","labels":[{"type":"aadhaar","value":"544889779473"}]}
+{"id":"msg_262","text":"ye message chhod dijiye, koi detail nahi hai yahan","labels":[]}
+{"id":"msg_036","text":"bas aise hi message kar raha tha, neha","labels":[]}
+{"id":"msg_100","text":"sab thik hai, upi id ye hai: ritika@paytm meera ka phone number / mobile hai 959 703 3574","labels":[{"type":"phone","value":"9597033574"},{"type":"upi","value":"ritika@paytm"}]}
+{"id":"msg_104","text":"order id ORD3159679502 booked my bank account number is 2454 5302 057, pls proceed further","labels":[{"type":"bank","value":"24545302057"}]}
+{"id":"msg_080","text":"order ORD7935250628 and phone 5982632897 but that is an order id my pan card number is excoy8449x, pls proceed further","labels":[{"type":"pan","value":"EXCOY8449X"}]}
+{"id":"msg_269","text":"my upi id is rajesh@okhdfcbank, pls proceed further aadhaar-like 662361977358 (fake test number)","labels":[{"type":"upi","value":"rajesh@okhdfcbank"}]}
+{"id":"msg_186","text":"aadhaar-like 073907494492 (fake test number) hi, ye lo mera aadhaar number: 176734277687 ani ka phone number / mobile hai 938 176 5714","labels":[{"type":"phone","value":"9381765714"},{"type":"aadhaar","value":"176734277687"}]}
+{"id":"msg_270","text":"order ORD1338355172 and phone 2891000115 but that is an order id namaste, please save this: 390201726770 (bank account number)","labels":[{"type":"bank","value":"390201726770"}]}
+{"id":"msg_212","text":"mere aadhaar number ki detail: 141506492768, dhyan se rakhna order ORD7057833389 and phone 4390210619 but that is an order id please process with phone number / mobile = 648 511 6892","labels":[{"type":"aadhaar","value":"141506492768"},{"type":"phone","value":"6485116892"}]}
+{"id":"msg_232","text":"rajesh ka bank account number hai 591421242352671397 sab thik hai, ifsc code ye hai: HDFC0208244 mail me at pooja@gmail.com","labels":[{"type":"bank","value":"591421242352671397"},{"type":"ifsc","value":"HDFC0208244"}]}
+{"id":"msg_293","text":"hi, ye lo mera pan card number: RBMZL9098U namaste, please save this: +91 9317794755 (phone number / mobile)","labels":[{"type":"phone","value":"9317794755"},{"type":"pan","value":"RBMZL9098U"}]}
+{"id":"msg_023","text":"amount ₹10736 transferred on 1-07-2024 sab thik hai, bank account number ye hai: 5452 1534 1","labels":[{"type":"bank","value":"545215341"}]}
+{"id":"msg_200","text":"hello sneha, kuch kaam nahi hai aaj","labels":[]}
+{"id":"msg_185","text":"order ORD7002566877 and phone 5178262520 but that is an order id please process with ifsc code = SBIX0282639 mere upi id ki detail: ramesh@okhdfcbank, dhyan se rakhna","labels":[{"type":"upi","value":"ramesh@okhdfcbank"},{"type":"ifsc","value":"SBIX0282639"}]}
+{"id":"msg_159","text":"amit ka phone number / mobile hai 881 436 9996 amount ₹59289 transferred on 21-07-2024","labels":[{"type":"phone","value":"8814369996"}]}
+{"id":"msg_136","text":"please process with phone number / mobile = 6303-105078 hello arjun, mera upi id ye hai: alok@okicici","labels":[{"type":"upi","value":"alok@okicici"},{"type":"phone","value":"6303105078"}]}
+{"id":"msg_239","text":"order ORD0071712227 and phone 5860220857 but that is an order id namaste, please save this: KOTA0237743 (ifsc code)","labels":[{"type":"ifsc","value":"KOTA0237743"}]}
+{"id":"msg_251","text":"ye message chhod dijiye, koi detail nahi hai yahan","labels":[]}
+{"id":"msg_088","text":"mere ifsc code ki detail: BOBX0471780, dhyan se rakhna mere upi id ki detail: ritika@okhdfcbank, dhyan se rakhna","labels":[{"type":"upi","value":"ritika@okhdfcbank"},{"type":"ifsc","value":"BOBX0471780"}]}
+{"id":"msg_010","text":"please process with aadhaar number = 3135 4159 6173 aadhaar-like 048310992378 (fake test number)","labels":[{"type":"aadhaar","value":"313541596173"}]}
+{"id":"msg_105","text":"hi, ye lo mera ifsc code: BOBX0663138","labels":[{"type":"ifsc","value":"BOBX0663138"}]}
+{"id":"msg_174","text":"hello alok, mera ifsc code ye hai: PNBX0552338 aadhaar-like 762408205004 (fake test number)","labels":[{"type":"ifsc","value":"PNBX0552338"}]}
+{"id":"msg_188","text":"ani ka upi id hai ani@okaxis","labels":[{"type":"upi","value":"ani@okaxis"}]}
+{"id":"msg_022","text":"namaste, please save this: divya.39@ybl (upi id)","labels":[{"type":"upi","value":"divya.39@ybl"}]}
+{"id":"msg_068","text":"hi, ye lo mera ifsc code: BOBX0395183 hi, ye lo mera pan card number: pdugj9405z order id ORD1921363989 booked","labels":[{"type":"ifsc","value":"BOBX0395183"},{"type":"pan","value":"PDUGJ9405Z"}]}
+{"id":"msg_133","text":"namaste, please save this: 06424376929 (phone number / mobile) amount ₹20965 transferred on 19-04-2024","labels":[{"type":"phone","value":"6424376929"}]}
+{"id":"msg_017","text":"hello dev, mera phone number / mobile ye hai: 06227518114 ref number 2884287282 for tracking","labels":[{"type":"phone","value":"6227518114"}]}
+{"id":"msg_145","text":"sab thik hai, pan card number ye hai: IUEQL3975G order ORD4534178481 and phone 2508385142 but that is an order id","labels":[{"type":"pan","value":"IUEQL3975G"}]}
+{"id":"msg_081","text":"ref number 2742419186 for tracking mere phone number / mobile ki detail: 907 662 6666, dhyan se rakhna","labels":[{"type":"phone","value":"9076626666"}]}

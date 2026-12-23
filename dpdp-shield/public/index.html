@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Security built into every system layer</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 46'%3E%3Crect width='46' height='46' fill='%23000'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='3'%3E%3Cpath d='M23 4v19.5'/%3E%3Cpath d='M14 14.2l9 9 9-9'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@300..700&display=block" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+<script>
+(function(){try{if(Element.prototype.animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('intro')}catch(e){}})();
+</script>
+</head>
+<body>
+<div id="top" aria-hidden="true"></div>
+<svg class="svgdefs" aria-hidden="true" focusable="false">
+<defs>
+<filter id="grade" color-interpolation-filters="sRGB"><feComponentTransfer>
+<feFuncR type="table" tableValues="0.0018 0.0105 0.0154 0.0228 0.0307 0.0404 0.0485 0.0585 0.0719 0.0923 0.1205 0.1466 0.1657 0.1866 0.2197 0.2405 0.2485 0.2921 0.3362 0.3465 0.3472 0.3781 0.3781 0.4078 0.4199 0.4391 0.4604 0.4763 0.4798 0.5197 0.5473 0.5720 0.5995 0.6048 0.6232 0.6322 0.6483 0.6734 0.7201 0.7201 0.7410 0.7707 0.7707 0.7790 0.8084 0.8084 0.8390 0.8595 0.8707 0.8870 0.8993 0.9085 0.9132 0.9132 0.9162 0.9162 0.9162 0.9162 0.9162 0.9162 0.9162 0.9162 0.9162 0.9238 0.9300"/>
+<feFuncG type="table" tableValues="0.0023 0.0106 0.0159 0.0250 0.0333 0.0445 0.0535 0.0620 0.0707 0.0827 0.0936 0.1063 0.1214 0.1402 0.1678 0.1727 0.2029 0.2176 0.2461 0.2757 0.2814 0.3050 0.3415 0.3692 0.3826 0.3884 0.4617 0.4617 0.4617 0.4643 0.4643 0.4808 0.5706 0.6005 0.6005 0.6390 0.6390 0.6390 0.6390 0.6390 0.6390 0.6390 0.6390 0.6390 0.6524 0.6664 0.6805 0.6945 0.7086 0.7227 0.7367 0.7508 0.7648 0.7789 0.7929 0.8070 0.8211 0.8351 0.8492 0.8632 0.8773 0.8913 0.9054 0.9195 0.9300"/>
+<feFuncB type="table" tableValues="0.0021 0.0110 0.0187 0.0311 0.0377 0.0466 0.0584 0.0706 0.0791 0.0924 0.1039 0.1145 0.1316 0.1464 0.1614 0.1719 0.1887 0.2014 0.2247 0.2458 0.2954 0.2954 0.3089 0.3938 0.3938 0.3988 0.3988 0.4581 0.4581 0.4762 0.4762 0.4763 0.5374 0.5560 0.5813 0.5813 0.5813 0.5813 0.5835 0.5969 0.6104 0.6238 0.6373 0.6507 0.6642 0.6777 0.6911 0.7046 0.7181 0.7315 0.7449 0.7584 0.7719 0.7853 0.7988 0.8123 0.8257 0.8391 0.8526 0.8661 0.8795 0.8930 0.9065 0.9199 0.9300"/>
+</feComponentTransfer></filter>
+<filter id="grade2" color-interpolation-filters="sRGB"><feComponentTransfer>
+<feFuncR type="table" tableValues="0.0016 0.0092 0.0136 0.0201 0.0270 0.0356 0.0427 0.0515 0.0633 0.0812 0.1060 0.1290 0.1458 0.1642 0.1933 0.2116 0.2187 0.2570 0.2959 0.3049 0.3055 0.3327 0.3327 0.3589 0.3695 0.3864 0.4052 0.4191 0.4222 0.4573 0.4816 0.5034 0.5276 0.5322 0.5484 0.5563 0.5705 0.5926 0.6337 0.6337 0.6521 0.6782 0.6782 0.6855 0.7114 0.7114 0.7383 0.7564 0.7662 0.7806 0.7914 0.7995 0.8036 0.8036 0.8063 0.8063 0.8063 0.8063 0.8063 0.8063 0.8063 0.8063 0.8063 0.8129 0.8184"/>
+<feFuncG type="table" tableValues="0.0015 0.0069 0.0103 0.0163 0.0216 0.0289 0.0348 0.0403 0.0460 0.0538 0.0608 0.0691 0.0789 0.0911 0.1091 0.1123 0.1319 0.1414 0.1600 0.1792 0.1829 0.1983 0.2220 0.2400 0.2487 0.2525 0.3001 0.3001 0.3001 0.3018 0.3018 0.3125 0.3709 0.3903 0.3903 0.4153 0.4153 0.4153 0.4153 0.4153 0.4153 0.4153 0.4153 0.4153 0.4241 0.4332 0.4423 0.4514 0.4606 0.4698 0.4789 0.4880 0.4971 0.5063 0.5154 0.5246 0.5337 0.5428 0.5520 0.5611 0.5702 0.5793 0.5885 0.5977 0.6045"/>
+<feFuncB type="table" tableValues="0.0013 0.0066 0.0112 0.0187 0.0226 0.0280 0.0350 0.0424 0.0475 0.0554 0.0623 0.0687 0.0790 0.0878 0.0968 0.1031 0.1132 0.1208 0.1348 0.1475 0.1772 0.1772 0.1853 0.2363 0.2363 0.2393 0.2393 0.2749 0.2749 0.2857 0.2857 0.2858 0.3224 0.3336 0.3488 0.3488 0.3488 0.3488 0.3501 0.3581 0.3662 0.3743 0.3824 0.3904 0.3985 0.4066 0.4147 0.4228 0.4309 0.4389 0.4469 0.4550 0.4631 0.4712 0.4793 0.4874 0.4954 0.5035 0.5116 0.5197 0.5277 0.5358 0.5439 0.5519 0.5580"/>
+</feComponentTransfer></filter>
+<symbol id="arrow" viewBox="0 0 21 18"><path d="M0 9H20.1M12.1 1L20.1 9L12.1 17" fill="none" stroke="#fff" stroke-width="2"/></symbol>
+<symbol id="chev" viewBox="0 0 11 6"><path d="M1 1L5.5 5L10 1" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+</defs>
+</svg>
+
+<!-- FIXED HERO STAGE -->
+<div class="screen">
+  <div class="bg"><video class="v" src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260809_132544_b6ef0174-ed95-45ad-9a2f-ccb8acfbdce8.mp4" autoplay muted loop playsinline preload="auto"></video></div>
+  <div class="bg2"><video class="v" src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260809_132544_b6ef0174-ed95-45ad-9a2f-ccb8acfbdce8.mp4" autoplay muted loop playsinline preload="auto"></video></div>
+  <div class="scrim"></div>
+
+  <div class="frame">
+    <header>
+      <a class="logo" href="#top" aria-label="Home">
+        <svg viewBox="0 0 46 46" fill="none" stroke="#fff" stroke-width="3">
+          <g id="arm"><path d="M23 0V19.5"/><path d="M14 10.2L23 19.2L32 10.2"/></g>
+          <use href="#arm" transform="rotate(90 23 23)"/><use href="#arm" transform="rotate(180 23 23)"/><use href="#arm" transform="rotate(270 23 23)"/>
+        </svg>
+      </a>
+      <nav aria-label="Primary">
+        <a href="#top">Home</a>
+        <a href="#console">Resources<svg><use href="#chev"/></svg></a>
+        <a href="#ledger">Benefits<svg><use href="#chev"/></svg></a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><i></i><i></i><i></i></button>
+      <a class="btn btn-top" href="#console"><span>Secure system</span><svg><use href="#arrow"/></svg></a>
+    </header>
+    <div class="sp sp-a"></div>
+    <section class="hero">
+      <h1><span class="ln"><span>Security built into</span></span><span class="ln"><span>every system layer</span></span></h1>
+      <p class="sub">Engineered to stay resilient, controlled,<br>and uncompromised under pressure.</p>
+      <a class="btn btn-cta" href="#console"><span>Secure system</span><svg><use href="#arrow"/></svg></a>
+    </section>
+    <div class="sp sp-b"></div>
+    <section class="stats">
+      <div class="rule r1"></div><div class="rule r2"></div>
+      <div class="st s1"><div class="num">300+</div><div class="lab">Clients</div></div>
+      <div class="st s2"><div class="num">99%</div><div class="lab">Satisfaction</div></div>
+      <div class="st s3"><div class="num">$5M+</div><div class="lab">Revenue</div></div>
+    </section>
+    <div class="sp sp-c"></div>
+  </div>
+</div>
+
+<!-- MOBILE MENU -->
+<div class="menu" id="menu">
+  <div class="menu-tex"><video class="v" src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260809_132544_b6ef0174-ed95-45ad-9a2f-ccb8acfbdce8.mp4" autoplay muted loop playsinline preload="auto"></video></div>
+  <div class="menu-rule"></div>
+  <div class="eyebrow">Menu</div>
+  <div class="mi"><a class="mrow" href="#top">Home</a></div>
+  <div class="mi acc"><button class="mrow" aria-expanded="false">Resources<svg viewBox="0 0 11 6"><use href="#chev"/></svg></button>
+    <div class="sublinks"><a href="#how-it-works">Documentation</a><a href="#ledger">Threat reports</a><a href="#console">Changelog</a></div></div>
+  <div class="mi acc"><button class="mrow" aria-expanded="false">Benefits<svg viewBox="0 0 11 6"><use href="#chev"/></svg></button>
+    <div class="sublinks"><a href="#console">Continuous monitoring</a><a href="#ledger">Access control</a><a href="#erase">Incident response</a></div></div>
+  <div class="mi"><a class="mrow" href="#contact">Contact</a></div>
+  <div class="menu-foot">
+    <a class="btn btn-menu" href="#console"><span>Secure system</span><svg><use href="#arrow"/></svg></a>
+    <p class="note">300+ clients &nbsp;/&nbsp; 99% satisfaction</p>
+  </div>
+</div>
+
+<!-- DPDP SHIELD APP (scroll down) -->
+<main class="app" id="app">
+  <!-- 01 HOW IT WORKS -->
+  <section id="how-it-works" class="app-section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">01 // DPDP Shield process</span>
+          <h2 class="section-title">How the proxy handles one prompt</h2>
+        </div>
+        <p class="section-desc">Every call is checked at the backend. Detection and masking happen before any LLM request is made.</p>
+      </div>
+
+      <div class="steps-grid">
+        <article class="step-card">
+          <span class="step-num">STEP 01</span>
+          <h3>Consent gate</h3>
+          <p>Requests without <code>consent: true</code> are stopped with 403. The blocked attempt is logged with PII type names only.</p>
+        </article>
+        <article class="step-card">
+          <span class="step-num">STEP 02</span>
+          <h3>Detect PII</h3>
+          <p>Regex rules plus a Verhoeff checksum find Aadhaar, PAN, mobile numbers, UPI IDs, IFSC codes and bank accounts in English and Hinglish.</p>
+        </article>
+        <article class="step-card">
+          <span class="step-num">STEP 03</span>
+          <h3>Mask and forward</h3>
+          <p>Each value becomes a reversible token like <code>[PHONE_1]</code>. Only the masked prompt leaves for the LLM.</p>
+        </article>
+        <article class="step-card">
+          <span class="step-num">STEP 04</span>
+          <h3>Restore and erase</h3>
+          <p>Original values go back into the reply. Consent metadata is logged without raw PII, and one call erases a user's data.</p>
+        </article>
+      </div>
+
+      <div class="pii-grid">
+        <div class="pii-card">
+          <span class="pii-code">Aadhaar</span>
+          <strong>12 digits</strong>
+          <p class="pii-desc">Accepted only when the Verhoeff checksum matches.</p>
+        </div>
+        <div class="pii-card">
+          <span class="pii-code">PAN</span>
+          <strong>ABCDE1234F</strong>
+          <p class="pii-desc">Five letters, four digits, one letter.</p>
+        </div>
+        <div class="pii-card">
+          <span class="pii-code">Phone</span>
+          <strong>10-digit mobile</strong>
+          <p class="pii-desc">Handles +91, trunk 0, spaces and number words.</p>
+        </div>
+        <div class="pii-card">
+          <span class="pii-code">UPI</span>
+          <strong>name@bank</strong>
+          <p class="pii-desc">Known UPI handles; email addresses are skipped.</p>
+        </div>
+        <div class="pii-card">
+          <span class="pii-code">IFSC</span>
+          <strong>SBIN0001234</strong>
+          <p class="pii-desc">Four letters, zero, six letters or digits.</p>
+        </div>
+        <div class="pii-card">
+          <span class="pii-code">Bank</span>
+          <strong>Account number</strong>
+          <p class="pii-desc">Needs a nearby clue word such as account, a/c or khata.</p>
+        </div>
+      </div>
+
+      <div class="scan">
+        <div class="scan-head">
+          <span>Live detection engine (real-time regex + Verhoeff checksum)</span>
+          <span class="live">Stream active</span>
+        </div>
+        <label class="sr-only" for="heroInput">Text to scan for personal data</label>
+        <textarea id="heroInput" class="demo-textarea" rows="3" spellcheck="false" placeholder="Type text with PII (e.g. phone, PAN, Aadhaar, UPI)...">Mera phone 9876543210 aur PAN ABCDE1234F hai</textarea>
+        <div class="demo-preview-label">
+          <span>Redacted output (what the LLM receives)</span>
+          <span id="heroCount" class="muted">0 items detected</span>
+        </div>
+        <div id="heroPreview" class="demo-preview-box" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 PROXY CONSOLE -->
+  <section id="console" class="app-section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">02 // Proxy console</span>
+          <h2 class="section-title">Send a prompt through the shield</h2>
+        </div>
+        <p class="section-desc">This sends a real request to <code>POST /api/chat</code>. Try it with consent off to see the block.</p>
+      </div>
+
+      <div class="console-grid">
+        <form id="chatForm" class="panel" novalidate>
+          <div class="panel-head">
+            <strong>Request builder</strong>
+            <span>POST /api/chat</span>
+          </div>
+          <div class="panel-body">
+            <div class="field-row">
+              <div class="field">
+                <label for="chatUserId">User ID</label>
+                <input id="chatUserId" class="input" name="userId" type="text" autocomplete="off" value="demo_user" required>
+              </div>
+              <div class="field">
+                <label for="chatPurpose">Purpose</label>
+                <select id="chatPurpose" class="select" name="purpose">
+                  <option value="kyc_help">kyc_help</option>
+                  <option value="support">support</option>
+                  <option value="billing">billing</option>
+                  <option value="demo">demo</option>
+                  <option value="unspecified">unspecified</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="chatMessage">Prompt text</label>
+              <textarea id="chatMessage" class="textarea" name="message" rows="4" spellcheck="false" required placeholder="Write a prompt that may contain Indian PII...">Mera phone 9876543210 hai aur PAN ABCDE1234F bhi save kar lo.</textarea>
+            </div>
+
+            <label class="consent-row" for="chatConsent">
+              <input id="chatConsent" type="checkbox" name="consent" checked>
+              <span>
+                I consent to processing this prompt for the selected purpose.
+                <small>Uncheck it to test the DPDP consent gate. The call is blocked and logged.</small>
+              </span>
+            </label>
+
+            <div class="detect-preview">
+              <div class="result-label">
+                <span>Detected in your text (client preview)</span>
+              </div>
+              <div id="chatChips" class="chip-row"></div>
+              <div class="result-label">
+                <span>Masked prompt the LLM will receive</span>
+              </div>
+              <div id="chatPreview" class="result-box" aria-live="polite"></div>
+            </div>
+
+            <div class="form-actions" style="margin-top: 16px;">
+              <button type="submit" id="chatSubmit" class="btn">Send through proxy</button>
+              <button type="button" id="chatSample" class="btn btn-ghost btn-sm">Load sample prompt</button>
+              <button type="button" id="chatReset" class="btn btn-ghost btn-sm">Clear</button>
+            </div>
+          </div>
+        </form>
+
+        <div class="panel" aria-live="polite">
+          <div class="panel-head">
+            <strong>Proxy response</strong>
+            <span id="responseStatus">Idle</span>
+          </div>
+          <div class="panel-body" id="chatResult">
+            <div class="result-empty">
+              <strong>No response yet</strong>
+              Send a request to see the consent gate, the masked prompt and the restored LLM reply.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 CONSENT LEDGER -->
+  <section id="ledger" class="app-section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">03 // Consent ledger</span>
+          <h2 class="section-title">Audit trail without raw PII</h2>
+        </div>
+        <p class="section-desc">Reads <code>GET /api/logs</code>. Each row stores the user ID, purpose, PII category names, outcome and time only.</p>
+      </div>
+
+      <div class="ledger-stats">
+        <div class="metric-card">
+          <span class="metric-k">Entries shown</span>
+          <span class="metric-v" id="metricTotal">0</span>
+        </div>
+        <div class="metric-card">
+          <span class="metric-k">Allowed</span>
+          <span class="metric-v" id="metricAllowed">0</span>
+        </div>
+        <div class="metric-card metric-alert">
+          <span class="metric-k">Blocked</span>
+          <span class="metric-v" id="metricBlocked">0</span>
+        </div>
+        <div class="metric-card">
+          <span class="metric-k">Consent rate</span>
+          <span class="metric-v" id="metricRate">&mdash;</span>
+        </div>
+      </div>
+
+      <div class="ledger-toolbar">
+        <div class="field">
+          <label for="ledgerUserId">Filter by user ID</label>
+          <input id="ledgerUserId" class="input" type="text" autocomplete="off" placeholder="Leave empty to show all users">
+        </div>
+        <div class="toolbar-actions">
+          <button type="button" id="ledgerLoad" class="btn btn-sm">Load ledger</button>
+          <button type="button" id="ledgerClear" class="btn btn-ghost btn-sm">Clear filter</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <strong>Consent log</strong>
+          <span id="ledgerMeta">Latest 100 entries</span>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th scope="col">Time</th>
+                <th scope="col">User ID</th>
+                <th scope="col">Consent</th>
+                <th scope="col">Purpose</th>
+                <th scope="col">PII detected</th>
+                <th scope="col">Outcome</th>
+              </tr>
+            </thead>
+            <tbody id="ledgerBody">
+              <tr>
+                <td colspan="6" class="table-empty">Press <strong>Load ledger</strong> to fetch consent logs.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 ERASE -->
+  <section id="erase" class="app-section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">04 // Right to erasure</span>
+          <h2 class="section-title">Erase all data for one user</h2>
+        </div>
+        <p class="section-desc">Calls <code>DELETE /api/users/:userId</code>. It removes consent logs from SQLite and clears in-memory token mappings.</p>
+      </div>
+
+      <div class="erase-grid">
+        <form id="eraseForm" class="panel" novalidate>
+          <div class="panel-head">
+            <strong>Erase request</strong>
+            <span>DELETE /api/users/:userId</span>
+          </div>
+          <div class="panel-body">
+            <div class="erase-warning">
+              <strong>Destructive action</strong>
+              Every consent log entry for this user ID is deleted from the local database. This cannot be undone.
+            </div>
+
+            <div class="field">
+              <label for="eraseUserId">User ID</label>
+              <input id="eraseUserId" class="input" type="text" autocomplete="off" placeholder="e.g. demo_user" required>
+              <p class="field-hint">The same user ID you used in the proxy console or ledger filter.</p>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" id="eraseSubmit" class="btn btn-danger">Erase user data</button>
+              <button type="button" id="eraseCancel" class="btn btn-ghost btn-sm" hidden>Cancel</button>
+            </div>
+            <p id="eraseHint" class="field-hint" hidden>Press the button again to confirm the erase.</p>
+          </div>
+        </form>
+
+        <div class="panel" aria-live="polite">
+          <div class="panel-head">
+            <strong>Erase result</strong>
+            <span id="eraseStatus">Idle</span>
+          </div>
+          <div class="panel-body" id="eraseResult">
+            <div class="result-empty">
+              <strong>Nothing erased yet</strong>
+              Enter a user ID and confirm to see how many logs and token mappings were removed.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer" id="contact">
+  <div class="container footer-inner">
+    <div class="footer-note">
+      <strong>DPDP SHIELD</strong> &mdash; an educational prototype. It does not make any system legally compliant with India's DPDP Act. Use synthetic test data only.
+    </div>
+    <div class="footer-links">
+      <a href="/eval.html">Accuracy report</a>
+      <a href="/privacy.html">Privacy policy</a>
+      <a href="/terms.html">Terms</a>
+      <a href="/api/logs" target="_blank" rel="noopener">Raw logs JSON</a>
+      <a href="#top">Back to top</a>
+    </div>
+  </div>
+</footer>
+
+<div id="toastRegion" class="toast-region" aria-live="assertive" aria-atomic="true"></div>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  var vids=[].slice.call(document.querySelectorAll('video.v'));
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce){vids.forEach(function(v){v.pause();v.removeAttribute('autoplay')})}
+  else{
+    var m=vids[0];
+    if(m){m.addEventListener('timeupdate',function(){vids.slice(1).forEach(function(v){if(v.readyState>0&&Math.abs(v.currentTime-m.currentTime)>0.12){try{v.currentTime=m.currentTime}catch(e){}}})})}
+  }
+  // Mobile menu
+  var burger=document.getElementById('burger');
+  function setOpen(o){document.body.classList.toggle('nav-open',o);burger.setAttribute('aria-label',o?'Close menu':'Open menu');burger.setAttribute('aria-expanded',o)}
+  burger.addEventListener('click',function(){setOpen(!document.body.classList.contains('nav-open'))});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')setOpen(false)});
+  document.querySelectorAll('#menu a').forEach(function(a){a.addEventListener('click',function(){setOpen(false)})});
+  document.querySelectorAll('.acc > button').forEach(function(b){b.addEventListener('click',function(){
+    var p=b.parentNode,was=p.classList.contains('open');
+    document.querySelectorAll('.acc').forEach(function(x){x.classList.remove('open');x.firstElementChild.setAttribute('aria-expanded','false')});
+    if(!was){p.classList.add('open');b.setAttribute('aria-expanded','true')}
+  })});
+  matchMedia('(min-width:1024px)').addEventListener('change',function(e){if(e.matches)setOpen(false)});
+  // Entrance choreography
+  if(!root.classList.contains('intro'))return;
+  var started=false,anims=[];
+  var EXPO='cubic-bezier(.16,1,.3,1)',QUINT='cubic-bezier(.22,1,.36,1)',QUART='cubic-bezier(.25,1,.5,1)',TYPE='cubic-bezier(.22,.85,.24,1)';
+  var k=matchMedia('(max-width:599px)').matches?0.86:1;
+  function px(){var p=document.createElement('div');p.style.cssText='position:absolute;visibility:hidden;width:calc(100 * var(--s))';document.body.appendChild(p);var w=p.getBoundingClientRect().width/100;p.remove();return w}
+  function A(el,kf,t,d,ease,stag,i){var a=el.animate(kf,{duration:d*k*1000,delay:(t+(stag||0)*(i||0))*k*1000,easing:ease,fill:'both'});anims.push(a)}
+  function all(sel){return [].slice.call(document.querySelectorAll(sel))}
+  function run(){
+    if(started)return;started=true;
+    var s=px();
+    A(document.querySelector('.screen .logo'),[{opacity:0,transform:'scale(.9)'},{opacity:1,transform:'scale(1)'}],0,.7,EXPO);
+    all('.screen nav a').forEach(function(e,i){A(e,[{opacity:0,transform:'translateY('+7*s+'px)'},{opacity:1,transform:'none'}],.12,.62,QUINT,.055,i)});
+    A(burger,[{opacity:0},{opacity:1}],.18,.55,QUART);
+    var wipe=[{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 0% 0 0)'}];
+    A(document.querySelector('.screen .btn-top'),wipe,.28,.66,EXPO);
+    all('.screen h1 .ln>span').forEach(function(e,i){A(e,[{transform:'translateY(120%)'},{transform:'translateY(0)'}],.34,.98,TYPE,.09,i)});
+    A(document.querySelector('.screen .sub'),[{opacity:0,transform:'translateY('+14*s+'px)'},{opacity:1,transform:'none'}],.74,.72,QUINT);
+    A(document.querySelector('.screen .btn-cta'),wipe,.9,.7,EXPO);
+    all('.screen .rule').forEach(function(e,i){A(e,[{opacity:0,transform:'scaleY(0)'},{opacity:1,transform:'scaleY(1)'}],.98,.6,QUART,.07,i)});
+    all('.screen .num').forEach(function(e,i){A(e,[{opacity:0,transform:'translateY('+12*s+'px)'},{opacity:1,transform:'none'}],1.04,.66,QUINT,.085,i)});
+    all('.screen .lab').forEach(function(e,i){A(e,[{opacity:0,transform:'translateY('+10*s+'px)'},{opacity:1,transform:'none'}],1.1,.62,QUINT,.085,i)});
+    Promise.all(anims.map(function(a){return a.finished.catch(function(){})})).then(finish);
+  }
+  var done=false;
+  function finish(){if(done)return;done=true;root.classList.remove('intro');anims.forEach(function(a){a.cancel()})}
+  var fr=document.fonts&&document.fonts.ready?Promise.race([document.fonts.ready,new Promise(function(r){setTimeout(r,1000)})]):Promise.resolve();
+  fr.then(function(){requestAnimationFrame(run);setTimeout(run,1200)});
+  setTimeout(function(){run();finish()},4000);
+})();
+</script>
+<script src="/detect.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>

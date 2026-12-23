@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Detector accuracy — DPDP Shield</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 46'%3E%3Crect width='46' height='46' fill='%23000'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='3'%3E%3Cpath d='M23 4v19.5'/%3E%3Cpath d='M14 14.2l9 9 9-9'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@300..700&display=block" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<main class="eval-page">
+  <div class="container">
+    <div class="eval-top">
+      <a class="btn btn-ghost btn-sm" href="/">&larr; Back to DPDP Shield</a>
+      <span class="eval-tag">Accuracy report</span>
+    </div>
+
+    <div class="section-head">
+      <div>
+        <span class="section-kicker">Fixed test set</span>
+        <h2 class="section-title">How many PII values the detector caught</h2>
+      </div>
+      <p class="section-desc">This page and the Jest tests read the same file, <code>eval/set.json</code>, and use the same scorer, <code>src/eval.js</code>. The numbers on this page match the test run.</p>
+    </div>
+
+    <div class="ledger-stats">
+      <div class="metric-card">
+        <span class="metric-k">Values expected</span>
+        <span class="metric-v" id="mExpected">0</span>
+      </div>
+      <div class="metric-card">
+        <span class="metric-k">Values caught</span>
+        <span class="metric-v" id="mCaught">0</span>
+      </div>
+      <div class="metric-card metric-alert">
+        <span class="metric-k">Got wrong</span>
+        <span class="metric-v" id="mWrong">0</span>
+      </div>
+      <div class="metric-card">
+        <span class="metric-k">Accuracy</span>
+        <span class="metric-v" id="mAccuracy">&mdash;</span>
+      </div>
+    </div>
+
+    <p class="eval-sub" id="evalSub">Running the test set...</p>
+
+    <div class="panel">
+      <div class="panel-head">
+        <strong>Case results</strong>
+        <span id="evalMeta">Loading...</span>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table eval-table">
+          <thead>
+            <tr>
+              <th scope="col">#</th>
+              <th scope="col">Sentence</th>
+              <th scope="col">Expected</th>
+              <th scope="col">Detected</th>
+              <th scope="col">Result</th>
+            </tr>
+          </thead>
+          <tbody id="evalBody">
+            <tr><td colspan="5" class="table-empty">Loading test set...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <p class="eval-legend">
+      <strong>Got wrong</strong> counts values the detector missed, values it masked as the wrong type, and values it masked when the sentence had none.
+      A known miss is marked in the set file. The OTP rule needs a clue word within 15 characters, so a long sentence can pass it.
+    </p>
+  </div>
+</main>
+<script src="/detect.js"></script>
+<script src="/eval.js"></script>
+<script src="/eval-page.js"></script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy | DPDP Shield</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 46'%3E%3Crect width='46' height='46' fill='%23000'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='3'%3E%3Cpath d='M23 4v19.5'/%3E%3Cpath d='M14 14.2l9 9 9-9'/%3E%3C/g%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@300..700&display=block" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="legal-header">
+    <a class="legal-brand" href="/">
+      <svg viewBox="0 0 46 46" fill="none" stroke="#fff" stroke-width="3" aria-hidden="true">
+        <g id="arm"><path d="M23 0V19.5"/><path d="M14 10.2L23 19.2L32 10.2"/></g>
+        <use href="#arm" transform="rotate(90 23 23)"/><use href="#arm" transform="rotate(180 23 23)"/><use href="#arm" transform="rotate(270 23 23)"/>
+      </svg>
+      <span>DPDP SHIELD</span>
+    </a>
+    <nav class="legal-nav" aria-label="Site pages">
+      <a href="/#console">Proxy console</a>
+      <a href="/privacy.html" class="active">Privacy policy</a>
+      <a href="/terms.html">Terms</a>
+    </nav>
+  </header>
+
+  <main class="legal-page">
+    <span class="legal-kicker">[ Privacy policy ]</span>
+    <h1>Privacy Policy</h1>
+    <p class="legal-lead">DPDP Shield is an educational prototype demonstrating PII detection, masking, consent logging, and user data erasure.</p>
+
+    <div class="legal-card">
+      <h2>1. Data We Process</h2>
+      <p>Prompts submitted to the proxy are scanned locally in memory for Indian personal identifiers (Aadhaar, PAN, mobile numbers, UPI IDs, IFSC codes, and bank account numbers). Detected values are replaced with reversible tokens before any upstream LLM call.</p>
+
+      <h2>2. Consent Audit Logs</h2>
+      <p>The SQLite audit log records only the user ID, consent flag, stated purpose, detected PII category names, block status, and timestamp. Raw PII is never written to the database.</p>
+
+      <h2>3. Data Erasure</h2>
+      <p>Calling <code>DELETE /api/users/:userId</code> or using the Erase section on the home page removes all consent log entries for that user ID from SQLite and clears any in-memory token mappings.</p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-note"><strong>DPDP SHIELD</strong> &mdash; an educational prototype. It does not make any system legally compliant with India's DPDP Act.</div>
+      <div class="footer-links">
+        <a href="/">Proxy console</a>
+        <a href="/terms.html">Terms</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
