@@ -1,27 +1,71 @@
 # DPDP Shield
 
-A privacy-preserving LLM proxy inspired by India's Digital Personal Data Protection (DPDP) Act. It detects and masks Indian PII in English and Hinglish text before sending prompts to an LLM, restores the original values in the LLM's reply, logs consent metadata without raw PII, and supports one-call user data erasure.
+DPDP Shield is a privacy-preserving proxy for large language models. It is inspired by India's Digital Personal Data Protection (DPDP) Act. It finds Indian personal data in English and Hinglish text, hides it before the text reaches an LLM, and puts it back in the LLM reply. It also logs consent metadata without raw personal data and can erase one user's data in one call.
 
-## Features (Version 1)
+## Why this exists
 
-- **PII Detection & Masking** (`src/detect.js`, `src/mask.js`):
-  - Detects **Aadhaar** (with Verhoeff checksum), **PAN**, **Indian mobile numbers** (including `+91`, `0` prefix, spaced digits, and English/Hinglish number words), **UPI IDs**, **IFSC codes**, and **Bank Account numbers** (using English/Hinglish clue words like `account`, `a/c`, `khata`).
-  - Avoids false positives on order IDs (e.g. `ORD9876543210`) and email addresses.
-  - Replaces PII with reversible tokens (`[PHONE_1]`, `[PAN_1]`, etc.) and restores them in the LLM reply.
-- **Consent-Enforced Proxy** (`src/server.js`):
-  - `POST /api/chat` blocks requests without `consent: true` (`403 Forbidden`) and never forwards unmasked text to the LLM.
-  - Uses `LLM_API_URL` and `LLM_API_KEY` from environment variables if set, or falls back to a safe local mock LLM for offline testing.
-- **Consent Audit Logs & Erasure** (`src/store.js`):
-  - Logs `userId`, `consent`, `purpose`, `piiTypes`, `blocked`, and `createdAt` in SQLite (`node:sqlite`). Raw PII is never logged.
-  - `DELETE /api/users/:userId` erases a user's consent logs from SQLite and clears their token mappings from memory.
-- **Simple HTML Dashboard** (`public/index.html`):
-  - Test the proxy, inspect consent logs, and trigger user data erasure.
-- **300-Message Hinglish Evaluation Set** (`scripts/generateDataset.js`, `scripts/evaluate.js`):
-  - 200 dev messages (`dataset/dev.jsonl`) + 100 hidden test messages (`dataset/hidden.jsonl`) with per-type precision and recall reporting.
+When a user sends a prompt to an LLM, the prompt can contain Aadhaar numbers, phone numbers, bank details, and more. If the LLM is run by a third party, that personal data leaves your system. DPDP Shield stops that. It replaces each value with a token like `[PHONE_1]`, sends the masked text to the LLM, then restores the real value in the reply. The LLM never sees the raw value.
 
-## Setup & Run
+## What it detects
 
-```powershell
+The detector is one shared function. Node uses it on the server. The browser uses the same file for the live preview and the accuracy page. It finds these types:
+
+- **Aadhaar** — 12 digits, checked with the Verhoeff checksum. Invalid numbers are ignored.
+- **PAN** — pattern `AAAAA9999A`.
+- **Phone** — Indian mobile numbers. Handles `+91`, a leading `0`, spaces, dashes, and numbers written as words in English or Hinglish.
+- **IFSC** — 11 characters, bank code + `0` + branch code.
+- **UPI ID** — `name@bankhandle`. Plain emails are not treated as UPI.
+- **Bank account** — 6 to 18 digits, only when a clue word like `account`, `a/c`, or `khata` is near it.
+- **OTP** — a 4 to 8 digit number, only when a clue word like `otp`, `code`, `pin`, or `cvv` is within 15 characters.
+
+It avoids false positives on order IDs such as `ORD9876543210`, on 6-digit PIN codes without a clue word, and on email addresses.
+
+## How a request flows
+
+1. The client sends `POST /api/chat` with `userId`, `consent`, `purpose`, and `message`.
+2. The server detects PII types in the message.
+3. If `consent` is not `true`, the server logs the blocked attempt and returns `403`. The message is never forwarded.
+4. If consent is true, the server masks the PII, saves the token mapping for that user, and logs consent metadata. Raw PII is never logged.
+5. The masked text goes to the LLM. The LLM reply comes back with tokens in it.
+6. The server swaps the tokens back to real values and returns the reply.
+7. `DELETE /api/users/:userId` erases that user's consent logs and token mappings.
+
+## Project layout
+
+```
+dpdp-shield/
+  src/
+    detect.js      Shared PII detector (UMD: Node + browser)
+    mask.js        Mask and restore PII
+    eval.js        Scorer for the fixed test set (UMD: Node + browser)
+    server.js      Express proxy, routes, consent logs
+    store.js       SQLite consent logs and in-memory token mappings
+  public/
+    index.html     Dashboard
+    eval.html      Accuracy report page
+    eval-page.js   Renders the accuracy report
+    app.js         Dashboard logic
+    styles.css     Styles
+  eval/
+    set.json       Fixed test set (35 cases)
+  test/
+    detect.test.js
+    mask.test.js
+    server.test.js
+    eval.test.js
+  scripts/
+    generateDataset.js
+    evaluate.js
+  dataset/
+    dev.jsonl
+    hidden.jsonl
+```
+
+## Setup and run
+
+You need Node.js 18 or newer. No database server is needed. SQLite is built into Node.
+
+```bash
 cd dpdp-shield
 npm install
 npm test
@@ -30,22 +74,47 @@ npm start
 
 Open `http://localhost:3000` in your browser.
 
-To connect a real OpenAI-compatible LLM:
+To connect a real OpenAI-compatible LLM, set these environment variables before starting:
 
-```powershell
+```bash
+# macOS / Linux
+export LLM_API_URL="https://api.openai.com/v1/chat/completions"
+export LLM_API_KEY="your-api-key"
+npm start
+
+# Windows PowerShell
 $env:LLM_API_URL="https://api.openai.com/v1/chat/completions"
 $env:LLM_API_KEY="your-api-key"
 npm start
 ```
 
-## Evaluation
+If the variables are not set, the server uses a safe local mock LLM. That is enough to try the masking flow offline.
 
-```powershell
+## Dashboard
+
+The dashboard at `/` has three parts:
+
+- **Live detector** — type any text and see which PII values it finds. It uses the same detector as the server.
+- **Proxy demo** — send a message through `POST /api/chat` and see the masked prompt, the LLM reply, and the restored reply.
+- **Consent logs and erasure** — list logs for a user and erase that user's data.
+
+## Accuracy report
+
+The page at `/eval.html` runs a fixed set of 35 sentences through the detector. It shows how many PII values were expected, how many were caught, how many were wrong, and the accuracy. The same file (`eval/set.json`) and the same scorer (`src/eval.js`) run in Jest, so the page and the tests show the same numbers.
+
+Current result: 32 values expected, 31 caught, 1 missed, 0 wrong type, 0 masked by mistake. Accuracy 96.9%.
+
+The one miss is a known limit. The sentence is `the otp of my phone is 4545`. The clue word `otp` is 18 characters away from the number, but the rule only looks 15 characters. The test set marks this case with `knownMiss: true`, and the page shows it as a known limit. The 15-character rule stays, so random numbers are not masked as OTPs.
+
+## Evaluation on the 300-message set
+
+```bash
 node scripts/evaluate.js dataset/dev.jsonl
 node scripts/evaluate.js dataset/hidden.jsonl
 ```
 
-Dev set (`dataset/dev.jsonl`, 200 messages) real run results:
+Dev set (`dataset/dev.jsonl`, 200 messages) results:
+
 - `aadhaar`: precision 1.00, recall 0.98 (TP=46, FP=0, FN=1)
 - `pan`: precision 1.00, recall 1.00 (TP=33, FP=0, FN=0)
 - `phone`: precision 1.00, recall 1.00 (TP=70, FP=0, FN=0)
@@ -53,16 +122,73 @@ Dev set (`dataset/dev.jsonl`, 200 messages) real run results:
 - `upi`: precision 1.00, recall 1.00 (TP=38, FP=0, FN=0)
 - `bank`: precision 0.95, recall 1.00 (TP=35, FP=2, FN=0)
 
+## Tests
+
+```bash
+npm test
+```
+
+Four suites, 56 tests. They cover the detector, the mask and restore flow, the proxy and consent logs, erasure, and the accuracy scorer. The accuracy tests read the same `eval/set.json` that the page reads, so the numbers cannot drift apart.
+
+## API
+
+### `POST /api/chat`
+
+Request body:
+
+```json
+{
+  "userId": "user-1",
+  "consent": true,
+  "purpose": "customer support",
+  "message": "Mera phone 9876543210 hai"
+}
+```
+
+Response when consent is true:
+
+```json
+{
+  "reply": "Received your masked message: \"Mera phone [PHONE_1] hai\". How can I help further?",
+  "maskedPrompt": "Mera phone [PHONE_1] hai",
+  "piiTypes": ["phone"]
+}
+```
+
+Response when consent is false: `403` with `{ "error": "...", "blocked": true, "piiTypes": [...] }`.
+
+### `GET /api/logs?userId=...`
+
+Returns the consent log entries for that user. Raw PII is never in the logs.
+
+### `DELETE /api/users/:userId`
+
+Erases that user's consent logs and clears their token mappings. Returns counts.
+
+### Static and shared files
+
+- `GET /` — dashboard.
+- `GET /eval.html` — accuracy report.
+- `GET /detect.js` — shared detector.
+- `GET /eval.js` — shared scorer.
+- `GET /eval-set.json` — fixed test set.
+
 ## Docker
 
-```powershell
+```bash
 docker build -t dpdp-shield .
 docker run -p 3000:3000 dpdp-shield
 ```
 
 ## Limitations
 
-- **Not Legal Compliance**: This project is an educational/resume prototype and does **not** make any system legally compliant with India's DPDP Act.
-- **Regex & Heuristic Detection**: Version 1 does not detect unstructured PII such as person names or street addresses (planned for Version 2 with Transformers.js).
-- **In-Memory Token Mappings**: Token mappings are stored in a plain in-memory object (planned for Redis later) and are lost on server restart.
-- **SQLite Storage**: Consent logs use local SQLite (planned for PostgreSQL later).
+- This is an educational and resume prototype. It does not make any system legally compliant with India's DPDP Act.
+- Detection is regex and heuristic based. It does not detect unstructured PII such as person names or street addresses. That is planned for Version 2 with Transformers.js.
+- Token mappings are stored in a plain in-memory object. They are lost when the server restarts. Redis is planned.
+- Consent logs use local SQLite. PostgreSQL is planned for a later version.
+- The OTP rule needs a clue word within 15 characters. A clue word farther away will not trigger masking.
+- Aadhaar detection depends on the Verhoeff checksum. A 12-digit number with a wrong last digit is not treated as Aadhaar.
+
+## License
+
+ISC.
