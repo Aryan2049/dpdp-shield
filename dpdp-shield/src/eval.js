@@ -58,6 +58,7 @@
     const missed = rows.filter((r) => r.status === 'missed').length;
 
     return {
+      rows,
       expectedCount: expected.length,
       caught,
       wrongType,

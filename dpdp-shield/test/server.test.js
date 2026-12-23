@@ -123,6 +123,20 @@ describe('DPDP Shield proxy, consent logs & erasure', () => {
     expect(served).toBe(source);
   });
 
+  test('serves the same tester set and scorer to the browser', async () => {
+    const setRes = await fetch(`${baseUrl}/eval-set.json`);
+    expect(setRes.status).toBe(200);
+    const servedSet = await setRes.text();
+    const setSource = fs.readFileSync(path.join(__dirname, '..', 'eval', 'set.json'), 'utf8');
+    expect(servedSet).toBe(setSource);
+
+    const evalRes = await fetch(`${baseUrl}/eval.js`);
+    expect(evalRes.status).toBe(200);
+    const servedEval = await evalRes.text();
+    const evalSource = fs.readFileSync(path.join(__dirname, '..', 'src', 'eval.js'), 'utf8');
+    expect(servedEval).toBe(evalSource);
+  });
+
   test('erases user data from both SQLite logs and in-memory mappings', async () => {
     await fetch(`${baseUrl}/api/chat`, {
       method: 'POST',
