@@ -3,8 +3,14 @@
 const { DatabaseSync } = require('node:sqlite');
 const path = require('path');
 const fs = require('fs');
+const os = require('os');
 
-const DEFAULT_DB_PATH = path.join(__dirname, '..', 'data', 'dpdp.db');
+// On Vercel the project folder is read-only. Use the temp folder there.
+const DEFAULT_DB_PATH =
+  process.env.DB_PATH ||
+  (process.env.VERCEL
+    ? path.join(os.tmpdir(), 'dpdp.db')
+    : path.join(__dirname, '..', 'data', 'dpdp.db'));
 
 function createStore(dbPath = DEFAULT_DB_PATH) {
   if (dbPath !== ':memory:') {
