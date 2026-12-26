@@ -8,7 +8,7 @@ When a user sends a prompt to an LLM, the prompt can contain Aadhaar numbers, ph
 
 ## What it detects
 
-The detector is one shared function. Node uses it on the server. The browser uses the same file for the live preview and the accuracy page. It finds these types:
+The detector is one shared function. Node uses it on the server. The browser uses the same file for the live preview, the accuracy page and the file scanner. It finds these types:
 
 - **Aadhaar** — 12 digits, checked with the Verhoeff checksum. Invalid numbers are ignored.
 - **PAN** — pattern `AAAAA9999A`.
@@ -44,6 +44,8 @@ dpdp-shield/
     index.html     Dashboard
     eval.html      Accuracy report page
     eval-page.js   Renders the accuracy report
+    scan.html      In-browser file scanner page
+    scan-page.js   Renders the file scanner
     app.js         Dashboard logic
     styles.css     Styles
   eval/
@@ -106,6 +108,12 @@ Current result: 32 values expected, 31 caught, 1 missed, 0 wrong type, 0 masked 
 
 The one miss is a known limit. The sentence is `the otp of my phone is 4545`. The clue word `otp` is 18 characters away from the number, but the rule only looks 15 characters. The test set marks this case with `knownMiss: true`, and the page shows it as a known limit. The 15-character rule stays, so random numbers are not masked as OTPs.
 
+## File scanner
+
+The page at `/scan.html` scans a text file for PII in the browser. You can drop a `.txt`, `.log` or `.csv` file (up to 2 MB), or paste text. It shows the counts per PII type, a table of hits with line numbers and tokens, and the masked output.
+
+The file is read with the browser's file reader. It is never sent to the server. The page loads `/detect.js`, the same detector the proxy uses, so the results match the live preview and the accuracy report.
+
 ## Evaluation on the 300-message set
 
 ```bash
@@ -128,7 +136,7 @@ Dev set (`dataset/dev.jsonl`, 200 messages) results:
 npm test
 ```
 
-Four suites, 56 tests. They cover the detector, the mask and restore flow, the proxy and consent logs, erasure, and the accuracy scorer. The accuracy tests read the same `eval/set.json` that the page reads, so the numbers cannot drift apart.
+Four suites, 57 tests. They cover the detector, the mask and restore flow, the proxy and consent logs, erasure, the accuracy scorer and the scanner page route. The accuracy tests read the same `eval/set.json` that the page reads, so the numbers cannot drift apart.
 
 ## API
 

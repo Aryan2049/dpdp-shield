@@ -137,6 +137,14 @@ describe('DPDP Shield proxy, consent logs & erasure', () => {
     expect(servedEval).toBe(evalSource);
   });
 
+  test('serves the in-browser scanner page', async () => {
+    const res = await fetch(`${baseUrl}/scan.html`);
+    expect(res.status).toBe(200);
+    const html = await res.text();
+    expect(html).toContain('/detect.js');
+    expect(html).toContain('/scan-page.js');
+  });
+
   test('erases user data from both SQLite logs and in-memory mappings', async () => {
     await fetch(`${baseUrl}/api/chat`, {
       method: 'POST',

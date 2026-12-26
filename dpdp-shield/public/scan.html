@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>File scanner — DPDP Shield</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 46'%3E%3Crect width='46' height='46' fill='%23000'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='3'%3E%3Cpath d='M23 4v19.5'/%3E%3Cpath d='M14 14.2l9-9 9 9'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@300..700&display=block" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<main class="eval-page scan-page">
+  <div class="container">
+    <div class="eval-top">
+      <a class="btn btn-ghost btn-sm" href="/">&larr; Back to DPDP Shield</a>
+      <span class="eval-tag">In-browser file scanner</span>
+    </div>
+
+    <div class="section-head">
+      <div>
+        <span class="section-kicker">Local PII scan</span>
+        <h2 class="section-title">Scan a log or CSV file for personal data</h2>
+      </div>
+      <p class="section-desc">Drop a <code>.txt</code>, <code>.log</code> or <code>.csv</code> file, or paste text below. The shared detector reads the text in this tab. The file is never sent to the server.</p>
+    </div>
+
+    <div class="ledger-stats">
+      <div class="metric-card">
+        <span class="metric-k">PII values found</span>
+        <span class="metric-v" id="mValues">0</span>
+      </div>
+      <div class="metric-card">
+        <span class="metric-k">PII types found</span>
+        <span class="metric-v" id="mTypes">0</span>
+      </div>
+      <div class="metric-card">
+        <span class="metric-k">Lines scanned</span>
+        <span class="metric-v" id="mLines">0</span>
+      </div>
+      <div class="metric-card">
+        <span class="metric-k">Size</span>
+        <span class="metric-v" id="mSize">0 B</span>
+      </div>
+    </div>
+
+    <p class="eval-sub" id="scanSub">Waiting for a file or pasted text. Nothing has been scanned yet.</p>
+
+    <div class="panel">
+      <div class="panel-head">
+        <strong>Scan input</strong>
+        <span>Runs in your browser</span>
+      </div>
+      <div class="panel-body">
+        <div class="scan-drop" id="scanDrop">
+          <strong>Drop a file here</strong>
+          <p>.txt, .log or .csv, up to 2 MB. The file stays on this device.</p>
+          <label class="btn btn-sm" for="scanFile">Choose file</label>
+          <input id="scanFile" type="file" accept=".txt,.log,.csv,text/plain,text/csv" hidden>
+          <div class="scan-file" id="scanFileInfo" hidden></div>
+        </div>
+
+        <div class="scan-divider">or paste text</div>
+
+        <label class="sr-only" for="scanInput">Text or log lines to scan</label>
+        <textarea id="scanInput" class="demo-textarea" rows="5" spellcheck="false" placeholder="Paste log lines, CSV rows or any text..."></textarea>
+
+        <div class="form-actions" style="margin-top: 14px;">
+          <button type="button" id="scanSample" class="btn btn-sm">Load sample log</button>
+          <button type="button" id="scanClear" class="btn btn-ghost btn-sm">Clear</button>
+        </div>
+        <p class="scan-error" id="scanError" role="alert" hidden></p>
+      </div>
+    </div>
+
+    <div class="panel scan-panel">
+      <div class="panel-head">
+        <strong>Detected PII</strong>
+        <span id="scanMeta">No text scanned</span>
+      </div>
+      <div class="panel-body">
+        <div class="chip-row" id="scanChips"><span class="chip chip-none">No PII detected</span></div>
+        <div class="table-wrap">
+          <table class="data-table scan-hits">
+            <thead>
+              <tr>
+                <th scope="col">#</th>
+                <th scope="col">Line</th>
+                <th scope="col">Type</th>
+                <th scope="col">Value</th>
+                <th scope="col">Token</th>
+              </tr>
+            </thead>
+            <tbody id="scanBody">
+              <tr><td colspan="5" class="table-empty">Choose a file or paste text to scan.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="scan-limit" id="scanLimit" hidden></p>
+      </div>
+    </div>
+
+    <div class="panel scan-panel">
+      <div class="panel-head">
+        <strong>Masked output</strong>
+        <span>What the LLM would receive</span>
+      </div>
+      <div class="demo-preview-box is-empty" id="scanMasked" aria-live="polite">Masked text will appear here...</div>
+    </div>
+
+    <p class="eval-legend">
+      <strong>The same detector runs on the server.</strong>
+      This page loads <code>/detect.js</code>, the same file the proxy uses. The file is read with your browser's file reader and is never uploaded. The table shows the raw values it found, so check your screen before you share it.
+    </p>
+  </div>
+</main>
+<script src="/detect.js"></script>
+<script src="/scan-page.js"></script>
+</body>
+</html>
